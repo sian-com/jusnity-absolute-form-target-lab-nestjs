@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "山田 太郎", "email": "taro.yamada@example.invalid", "phone": "090-0000-0011" },
+  { "id": 2, "name": "佐藤 花子", "email": "hanako.sato@example.invalid", "phone": "090-0000-0012" },
+  { "id": 3, "name": "鈴木 一郎", "email": "ichiro.suzuki@example.invalid", "phone": "090-0000-0013" }
+]

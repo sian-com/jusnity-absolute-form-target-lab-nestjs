@@ -1,0 +1,28 @@
+name: jusnity-absolute-form-target-lab
+
+services:
+  api:
+    build: ./app
+    environment:
+      LAB_MEMBER_TOKEN: ${LAB_MEMBER_TOKEN:-tok_member_demo}
+      LAB_STAFF_TOKEN: ${LAB_STAFF_TOKEN:-tok_staff_demo}
+      LAB_AUDIT_FILE: /app/var/access_audit.jsonl
+    ports:
+      - "127.0.0.1:${LAB_PORT:-48880}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - lab_audit:/app/var
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/ready').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  lab_audit:
